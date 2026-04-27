@@ -20,6 +20,8 @@ from app.constants.messages import (
 )
 from app.utils.validators import is_valid_username, is_valid_credit_card
 from app.utils.logger import get_logger
+from app.models.payment import Payment
+from app.models.events import PaymentEvent, FriendEvent
 
 logger = get_logger(__name__)
 
@@ -60,8 +62,19 @@ class User:
     # ── Friends ───────────────────────────────────────────────────────────────
 
     def add_friend(self, new_friend: "User") -> None:
-        # Implemented in Cycle 5 with Observer dispatch.
-        pass
+        if new_friend is self:
+            raise FriendshipException(FRIEND_SELF)
+        if new_friend in self._friends:
+            raise FriendshipException(FRIEND_DUPLICATE)
+
+        self._friends.add(new_friend)
+        new_friend._friends.add(self)
+
+        event = FriendEvent(self, new_friend)
+        self._notify_observers(event)
+        new_friend._notify_observers(event)
+
+        logger.info("friendship_added | user1=%s user2=%s", self.username, new_friend.username)
 
     # ── Balance ───────────────────────────────────────────────────────────────
 
@@ -95,9 +108,6 @@ class User:
             return self.pay_with_card(target, amount, note)
 
     def pay_with_balance(self, target: "User", amount: float, note: str) -> "Payment":
-        from app.models.payment import Payment
-        from app.models.events import PaymentEvent
-
         amount = float(amount)
         try:
             with self._balance_lock:
@@ -121,9 +131,6 @@ class User:
             return payment
 
     def pay_with_card(self, target: "User", amount: float, note: str) -> "Payment":
-        from app.models.payment import Payment
-        from app.models.events import PaymentEvent
-
         amount = float(amount)
         try:
             if self.credit_card_number is None:
@@ -155,9 +162,3 @@ class User:
     def _is_valid_credit_card(self, credit_card_number: str) -> bool:
         return is_valid_credit_card(credit_card_number)
 
-
-# Deferred import alias so Payment/PaymentEvent can be referenced as return types above.
-try:
-    from app.models.payment import Payment  # noqa: F401
-except ImportError:
-    pass
