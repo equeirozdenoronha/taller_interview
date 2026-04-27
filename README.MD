@@ -66,7 +66,7 @@ HOW TO RUN:
     # 4. Run the test suite
     pytest
 
-Expected demo output:
+Expected demo output (logs go to stderr, feed output to stdout):
     Bobby paid Carol $5.00 for Coffee
     Carol paid Bobby $15.00 for Lunch
     Bobby and Carol are now friends
