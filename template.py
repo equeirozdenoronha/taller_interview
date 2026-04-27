@@ -59,8 +59,7 @@ class User:
             raise CreditCardException('Invalid credit card number.')
 
     def pay(self, target, amount, note):
-        # Check balance
-        user_payment = self.pay_with_balance
+        # TODO: add logic to pay with card or balance
         pass
 
     def pay_with_card(self, target, amount, note):
@@ -82,14 +81,8 @@ class User:
         return payment
 
     def pay_with_balance(self, target, amount, note):
-        try:
-            # Check balance > amount
-            if self.balance >= amount:
-                pass
-            pass
-        except:
-            pass
-        else:
+        # TODO: add code here
+        pass
 
     def _is_valid_credit_card(self, credit_card_number):
         return credit_card_number in ["4111111111111111", "4242424242424242"]
@@ -104,15 +97,8 @@ class User:
 
 class MiniVenmo:
     def create_user(self, username, balance, credit_card_number):
-        # TODO: Check user already exists
-        new_user = User(username=username)
-        if balance > 0.0:
-            new_user.add_to_balance(amount=balance)
-        
-        if credit_card_number:
-            new_user.add_credit_card(credit_card_number=credit_card_number)
-        
-        return new_user
+        # TODO: add code here
+        pass
 
     def render_feed(self, feed):
         # Bobby paid Carol $5.00 for Coffee

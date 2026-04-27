@@ -62,6 +62,8 @@ class User:
     # ── Friends ───────────────────────────────────────────────────────────────
 
     def add_friend(self, new_friend: "User") -> None:
+        from app.models.events import FriendEvent
+
         if new_friend is self:
             raise FriendshipException(FRIEND_SELF)
         if new_friend in self._friends:
@@ -153,7 +155,7 @@ class User:
     # ── Private ───────────────────────────────────────────────────────────────
 
     def _charge_credit_card(self, credit_card_number: str) -> None:
-        # Stub — replace with real card processor call (Stripe, Braintree, etc.)
+        # Stub — replace with real card processor call
         pass
 
     def _is_valid_username(self, username: str) -> bool:

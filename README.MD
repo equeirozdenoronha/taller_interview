@@ -47,6 +47,8 @@ production-ready structure:
                        automatically; no manual wiring needed at the call site
   - Table-driven pytest suite covering happy paths and edge cases per module
 
+
+This project can easily implemented using any Python Framework (Django/FastAPI), for purpose of the requirements was opted to implemented only on native python to keep the original file concise and aligned with the expected output. 
 """
 
 """
