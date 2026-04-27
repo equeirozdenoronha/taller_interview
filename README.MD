@@ -23,3 +23,34 @@ STEPS:
     4. Now users should be able to add friends. Implement the `User.add_friend()` method to allow users to add friends.
     5. Now modify the methods involved in rendering the feed to also show when user's added each other as friends.
 """
+
+"""
+IMPLEMENTATION NOTES:
+
+This project uses template.py as its base. The original file is kept untouched as
+a reference — all already-implemented methods (add_to_balance, add_credit_card,
+pay_with_card, _is_valid_username, _is_valid_credit_card, _charge_credit_card, etc.)
+were carried over as-is. Only the explicitly incomplete methods (marked TODO or pass)
+were implemented.
+
+Beyond fulfilling the five steps, the codebase was reorganised toward a
+production-ready structure:
+
+  - MVC layout: models/, controllers/, views/ with clear separation of concerns
+  - errors/       — centralised exception hierarchy (no scattered raise strings)
+  - constants/    — all user-facing strings in one place; no magic strings in logic
+  - config/       — app settings (valid cards, regex patterns) isolated from business code
+  - utils/        — reusable validators and a single logger factory (stdout, named loggers)
+  - Thread safety — balance check + deduction are atomic via threading.Lock;
+                    lock released before crediting target to prevent A<->B deadlock
+  - Observer pattern — add_friend() dispatches a FriendEvent to both users' feeds
+                       automatically; no manual wiring needed at the call site
+  - Table-driven pytest suite covering happy paths and edge cases per module
+
+Run the demo:
+    python main.py
+
+Run the tests:
+    pip install -r requirements.txt
+    pytest
+"""
