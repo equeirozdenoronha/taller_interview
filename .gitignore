@@ -7,3 +7,4 @@ dist/
 build/
 .env
 HELP.md
+.venv/

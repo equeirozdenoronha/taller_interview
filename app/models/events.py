@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.constants.messages import FEED_PAYMENT, FEED_FRIEND
 
@@ -9,7 +9,7 @@ class FeedEvent:
 
     def __init__(self) -> None:
         self.id = str(uuid.uuid4())
-        self.timestamp: datetime = datetime.utcnow()
+        self.timestamp: datetime = datetime.now(timezone.utc)
 
     def render(self) -> str:
         raise NotImplementedError
