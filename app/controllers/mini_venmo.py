@@ -57,7 +57,7 @@ class MiniVenmo:
         except Exception as e:
             logger.error("payment_error | %s", e)
 
+        bobby.add_friend(carol)
+
         feed = bobby.retrieve_feed()
         venmo.render_feed(feed)
-
-        bobby.add_friend(carol)

@@ -47,10 +47,27 @@ production-ready structure:
                        automatically; no manual wiring needed at the call site
   - Table-driven pytest suite covering happy paths and edge cases per module
 
-Run the demo:
+"""
+
+"""
+HOW TO RUN:
+
+    # 1. Create and activate a virtual environment
+    python -m venv .venv
+    source .venv/bin/activate        # Linux / macOS / WSL
+    .venv\Scripts\activate           # Windows
+
+    # 2. Install dependencies
+    pip install -r requirements.txt
+
+    # 3. Run the demo (exercises all 5 steps, prints Bobby's feed)
     python main.py
 
-Run the tests:
-    pip install -r requirements.txt
+    # 4. Run the test suite
     pytest
+
+Expected demo output:
+    Bobby paid Carol $5.00 for Coffee
+    Carol paid Bobby $15.00 for Lunch
+    Bobby and Carol are now friends
 """
