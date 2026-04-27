@@ -24,6 +24,7 @@ Imagine that your phone and wallet are trying to have a beautiful baby. In order
 5. Now modify the methods involved in rendering the feed to also show when users added each other as friends.
 
 ---
+> NOTE: Below part was Added by me (@equeirozdenoronha)
 
 ## Implementation Notes
 
